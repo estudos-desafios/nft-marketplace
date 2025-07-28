@@ -1,159 +1,159 @@
-# 🎨 NFT Marketplace Full Stack - Guia Completo
+# 🎨 NFT Marketplace Full Stack - Complete Guide
 
-Um **marketplace de NFTs descentralizado** completo construído com arquitetura moderna, integração Web3 e boas práticas de engenharia de software. A aplicação permite que usuários conectem suas carteiras, visualizem NFTs de uma coleção, e realizem operações de compra e venda de forma segura sobre a Ethereum testnet.
+A complete **decentralized NFT marketplace** built with modern architecture, Web3 integration, and software engineering best practices. The application allows users to connect their wallets, view NFTs from a collection, and perform secure buy and sell operations on the Ethereum testnet.
 
-## 🎯 Objetivos do Projeto
+## 🎯 Project Objectives
 
-Demonstrar na prática a construção de uma aplicação descentralizada (dApp) completa, com:
+Demonstrate in practice the construction of a complete decentralized application (dApp) with:
 
-- **Desenvolvimento Web3** e integração com blockchain
-- **Integração com carteiras** (WalletConnect, Wagmi, RainbowKit)
-- **APIs RESTful com Go** para alta performance
-- **Tokenização e transferência** de ativos digitais (NFTs)
-- **Arquitetura modular** e escalável
+- **Web3 Development** and blockchain integration
+- **Wallet Integration** (WalletConnect, Wagmi, RainbowKit)
+- **RESTful APIs with Go** for high performance
+- **Tokenization and transfer** of digital assets (NFTs)
+- **Modular and scalable** architecture
 
 ---
 
-## 🚀 Funcionalidades Implementadas
+## 🚀 Implemented Features
 
 ### ✅ Core Features
-- 🔗 **Conectar carteira** via Metamask ou WalletConnect
-- 📋 **Listar NFTs** disponíveis no marketplace
-- 🔍 **Exibir detalhes** e metadata de cada NFT
-- 💰 **Comprar NFTs** com transações na blockchain
-- 📝 **Colocar NFTs à venda** (listagem via contrato)
-- 📊 **Histórico de transações** simplificado
-- 🗄️ **API Go** para servir metadata dos NFTs (padrão ERC721)
+- 🔗 **Connect wallet** via Metamask or WalletConnect
+- 📋 **List NFTs** available in the marketplace
+- 🔍 **Display details** and metadata of each NFT
+- 💰 **Buy NFTs** with blockchain transactions
+- 📝 **List NFTs for sale** (listing via contract)
+- 📊 **Simplified transaction history**
+- 🗄️ **Go API** to serve NFT metadata (ERC721 standard)
 
-### 🚀 Funcionalidades Futuras
-- 🎯 **Staking de NFTs**
-- 🎨 **Mintagem dinâmica** via frontend
-- 🌐 **Integração com IPFS** para imagens
-- ⭐ **Sistema de reputação** para vendedores
-- 📈 **Dashboard com analytics** on-chain
+### 🚀 Future Features
+- 🎯 **NFT Staking**
+- 🎨 **Dynamic minting** via frontend
+- 🌐 **IPFS integration** for images
+- ⭐ **Reputation system** for sellers
+- 📈 **Analytics dashboard** on-chain
 
 ---
 
-## 🏗️ Arquitetura do Sistema
+## 🏗️ System Architecture
 
 ```
 Frontend (React + Wagmi) <--> Backend (Go REST API) <--> Blockchain (Ethereum testnet)
 ```
 
-### 🔄 Fluxo de Dados
-1. **Frontend**: React com RainbowKit, Wagmi e Viem para conexão com carteira, listagem e compra de NFTs
-2. **Backend**: Go com Fiber servindo endpoints RESTful para metadados dos NFTs e registro de transações
-3. **Smart Contract**: Solidity (ERC721) para emissão, listagem e venda de NFTs, compilado e deployado via Hardhat
-4. **Blockchain**: Goerli ou Sepolia Testnet, acessada via RPC da Alchemy ou Infura
-5. **Armazenamento**: JSONs servidos via API local (pode ser estendido para IPFS)
+### 🔄 Data Flow
+1. **Frontend**: React with RainbowKit, Wagmi and Viem for wallet connection, listing and NFT purchases
+2. **Backend**: Go with Fiber serving RESTful endpoints for NFT metadata and transaction recording
+3. **Smart Contract**: Solidity (ERC721) for NFT issuance, listing and sale, compiled and deployed via Hardhat
+4. **Blockchain**: Goerli or Sepolia Testnet, accessed via Alchemy or Infura RPC
+5. **Storage**: JSONs served via local API (can be extended to IPFS)
 
 ---
 
-## 📦 Stack Tecnológica
+## 📦 Technology Stack
 
-| Camada | Stack / Ferramentas | Versão |
-|--------|-------------------|---------|
+| Layer | Stack / Tools | Version |
+|-------|---------------|---------|
 | **Frontend** | React, Vite, Wagmi, RainbowKit, Tailwind CSS | React 18+ |
 | **Backend** | Go, Fiber, REST API | Go 1.20+ |
 | **Smart Contracts** | Solidity, Hardhat, OpenZeppelin | Solidity ^0.8.0 |
 | **Blockchain** | Ethereum (Goerli / Sepolia) | - |
-| **Infraestrutura** | Railway / Render (API), Vercel (Web) | - |
+| **Infrastructure** | Railway / Render (API), Vercel (Web) | - |
 | **Wallet Support** | Metamask, WalletConnect | - |
 
 ---
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
 nft-marketplace/
-├── backend/                 # API Go
-│   ├── main.go             # Entry point da aplicação
-│   ├── routes/             # Definição de rotas
-│   │   ├── nft.go         # Rotas para NFTs
-│   │   └── transaction.go # Rotas para transações
-│   ├── handlers/           # Lógica de negócio
+├── backend/                 # Go API
+│   ├── main.go             # Application entry point
+│   ├── routes/             # Route definitions
+│   │   ├── nft.go         # NFT routes
+│   │   └── transaction.go # Transaction routes
+│   ├── handlers/           # Business logic
 │   │   └── nft_handler.go
-│   ├── models/             # Modelos de dados
+│   ├── models/             # Data models
 │   │   ├── nft.go
 │   │   └── transaction.go
 │   ├── middleware/         # Middlewares (CORS, etc.)
-│   ├── config/             # Configurações
-│   ├── go.mod              # Dependências Go
-│   ├── Dockerfile          # Containerização
-│   └── railway.json        # Deploy Railway
+│   ├── config/             # Configurations
+│   ├── go.mod              # Go dependencies
+│   ├── Dockerfile          # Containerization
+│   └── railway.json        # Railway deployment
 ├── frontend/               # React App
 │   ├── src/
-│   │   ├── components/     # Componentes React
+│   │   ├── components/     # React components
 │   │   │   ├── Header.tsx
 │   │   │   └── NFTCard.tsx
-│   │   ├── pages/          # Páginas da aplicação
+│   │   ├── pages/          # Application pages
 │   │   │   ├── Home.tsx
 │   │   │   ├── Marketplace.tsx
 │   │   │   ├── NFTDetail.tsx
 │   │   │   └── MyNFTs.tsx
 │   │   ├── hooks/          # Custom hooks
-│   │   ├── utils/          # Utilitários
-│   │   ├── App.tsx         # Componente principal
+│   │   ├── utils/          # Utilities
+│   │   ├── App.tsx         # Main component
 │   │   └── main.tsx        # Entry point
-│   ├── package.json        # Dependências Node.js
-│   ├── vite.config.ts      # Configuração Vite
-│   ├── tailwind.config.js  # Configuração Tailwind
-│   └── tsconfig.json       # Configuração TypeScript
+│   ├── package.json        # Node.js dependencies
+│   ├── vite.config.ts      # Vite configuration
+│   ├── tailwind.config.js  # Tailwind configuration
+│   └── tsconfig.json       # TypeScript configuration
 ├── contracts/              # Smart Contracts
-│   ├── NFTToken.sol        # Contrato ERC721
-│   ├── NFTMarketplace.sol  # Contrato principal
-│   ├── hardhat.config.js   # Configuração Hardhat
-│   ├── scripts/            # Scripts de deploy
+│   ├── NFTToken.sol        # ERC721 contract
+│   ├── NFTMarketplace.sol  # Main contract
+│   ├── hardhat.config.js   # Hardhat configuration
+│   ├── scripts/            # Deployment scripts
 │   │   └── deploy.js
-│   ├── test/               # Testes dos contratos
-│   └── package.json        # Dependências Hardhat
-├── docs/                   # Documentação
-│   ├── API.md             # Documentação da API
-│   └── DEPLOYMENT.md      # Guia de deploy
-├── docker-compose.yml      # Orquestração containers
-├── Makefile               # Comandos de automação
-├── setup.sh               # Script de setup
-└── README.md              # Este arquivo
+│   ├── test/               # Contract tests
+│   └── package.json        # Hardhat dependencies
+├── docs/                   # Documentation
+│   ├── API.md             # API documentation
+│   └── DEPLOYMENT.md      # Deployment guide
+├── docker-compose.yml      # Container orchestration
+├── Makefile               # Automation commands
+├── setup.sh               # Setup script
+└── README.md              # This file
 ```
 
 ---
 
-## 🛠️ Pré-requisitos
+## 🛠️ Prerequisites
 
-### 📋 Requisitos do Sistema
-- **Node.js** 18+ e Yarn/NPM instalado
-- **Go** 1.20+ com módulos habilitados
-- **Git** para versionamento
-- **Metamask** com testnet (Goerli/Sepolia) configurada
+### 📋 System Requirements
+- **Node.js** 18+ and Yarn/NPM installed
+- **Go** 1.20+ with modules enabled
+- **Git** for version control
+- **Metamask** with testnet (Goerli/Sepolia) configured
 
-### 🔑 Contas Necessárias
-- **Alchemy** ou **Infura** (RPC endpoint)
-- **Vercel** (deploy frontend)
-- **Railway** ou **Render** (deploy backend)
-- **GitHub** (repositório e CI/CD)
+### 🔑 Required Accounts
+- **Alchemy** or **Infura** (RPC endpoint)
+- **Vercel** (frontend deployment)
+- **Railway** or **Render** (backend deployment)
+- **GitHub** (repository and CI/CD)
 
-### 💰 Recursos de Teste
-- **Faucet da testnet** (ETH gratuito para testes)
-- **Hardhat** para deploy dos contratos
-- **Etherscan** para verificação de contratos
+### 💰 Test Resources
+- **Testnet faucet** (free ETH for testing)
+- **Hardhat** for contract deployment
+- **Etherscan** for contract verification
 
 ---
 
-## 🚀 Setup Rápido
+## 🚀 Quick Setup
 
-### 1. Clone e Setup Inicial
+### 1. Clone and Initial Setup
 ```bash
 git clone <repository-url>
 cd nft-marketplace
 
-# Setup automático (Linux/Mac)
+# Automatic setup (Linux/Mac)
 ./setup.sh
 
-# Ou setup manual
+# Or manual setup
 make setup
 ```
 
-### 2. Configure as Variáveis de Ambiente
+### 2. Configure Environment Variables
 
 #### Backend (.env)
 ```bash
@@ -191,7 +191,7 @@ ALCHEMY_API_KEY=your_alchemy_key
 ETHERSCAN_API_KEY=your_etherscan_key
 ```
 
-### 3. Deploy dos Smart Contracts
+### 3. Deploy Smart Contracts
 
 ```bash
 cd contracts
@@ -200,7 +200,7 @@ npx hardhat compile
 npx hardhat run scripts/deploy.js --network sepolia
 ```
 
-### 4. Inicie o Backend
+### 4. Start Backend
 
 ```bash
 cd backend
@@ -208,7 +208,7 @@ go mod tidy
 go run main.go
 ```
 
-### 5. Inicie o Frontend
+### 5. Start Frontend
 
 ```bash
 cd frontend
@@ -218,59 +218,59 @@ npm run dev
 
 ---
 
-## 🌐 URLs de Acesso
+## 🌐 Access URLs
 
-- **Frontend:** http://localhost:3000 (ou 3001 se 3000 estiver ocupado)
+- **Frontend:** http://localhost:3000 (or 3001 if 3000 is occupied)
 - **Backend API:** http://localhost:8080
 - **API Health Check:** http://localhost:8080/health
 
 ---
 
-## 📚 Endpoints da API
+## 📚 API Endpoints
 
 ### NFTs
-- `GET /api/v1/nfts` - Listar todos os NFTs
-- `GET /api/v1/nfts/:id` - Obter NFT específico
-- `GET /api/v1/nfts/:id/metadata` - Obter metadata ERC721
-- `POST /api/v1/nfts` - Criar novo NFT
-- `PUT /api/v1/nfts/:id` - Atualizar NFT
-- `DELETE /api/v1/nfts/:id` - Deletar NFT
+- `GET /api/v1/nfts` - List all NFTs
+- `GET /api/v1/nfts/:id` - Get specific NFT
+- `GET /api/v1/nfts/:id/metadata` - Get ERC721 metadata
+- `POST /api/v1/nfts` - Create new NFT
+- `PUT /api/v1/nfts/:id` - Update NFT
+- `DELETE /api/v1/nfts/:id` - Delete NFT
 
 ### Marketplace
-- `GET /api/v1/nfts/marketplace/listings` - NFTs listados
-- `POST /api/v1/nfts/:id/list` - Listar NFT
-- `POST /api/v1/nfts/:id/buy` - Comprar NFT
-- `DELETE /api/v1/nfts/:id/cancel-listing` - Cancelar listagem
+- `GET /api/v1/nfts/marketplace/listings` - Listed NFTs
+- `POST /api/v1/nfts/:id/list` - List NFT
+- `POST /api/v1/nfts/:id/buy` - Buy NFT
+- `DELETE /api/v1/nfts/:id/cancel-listing` - Cancel listing
 
-### Transações
-- `GET /api/v1/transactions` - Listar transações
-- `GET /api/v1/transactions/:id` - Obter transação específica
-- `GET /api/v1/transactions/user/:address` - Transações do usuário
-- `GET /api/v1/transactions/nft/:tokenId` - Transações do NFT
+### Transactions
+- `GET /api/v1/transactions` - List transactions
+- `GET /api/v1/transactions/:id` - Get specific transaction
+- `GET /api/v1/transactions/user/:address` - User transactions
+- `GET /api/v1/transactions/nft/:tokenId` - NFT transactions
 
 ---
 
-## 🔧 Comandos Úteis
+## 🔧 Useful Commands
 
-### Desenvolvimento
+### Development
 ```bash
-# Iniciar todos os serviços
+# Start all services
 make dev
 
-# Apenas frontend
+# Frontend only
 make frontend
 
-# Apenas backend
+# Backend only
 make backend
 
-# Testes
+# Tests
 make test
 
 # Build
 make build
 ```
 
-### Deploy
+### Deployment
 ```bash
 # Deploy smart contracts
 make deploy-contracts
@@ -284,29 +284,29 @@ make deploy-frontend
 
 ---
 
-## 🔐 Segurança
+## 🔐 Security
 
 ### Smart Contracts
-- **Proteção contra reentrancy** nos contratos
-- **Validação de inputs** e verificações de segurança
-- **Pausabilidade** para emergências
-- **Ownership controls** para funções administrativas
+- **Reentrancy protection** in contracts
+- **Input validation** and security checks
+- **Pausability** for emergencies
+- **Ownership controls** for administrative functions
 
 ### Backend
-- **Sanitização de inputs** em todas as APIs
-- **Rate limiting** para prevenir spam
-- **CORS configurado** adequadamente
-- **Validação de carteira** antes de operações sensíveis
+- **Input sanitization** in all APIs
+- **Rate limiting** to prevent spam
+- **CORS properly configured**
+- **Wallet validation** before sensitive operations
 
 ### Frontend
-- **Validação de carteira conectada** antes de interações
-- **Error boundaries** para tratamento de erros
-- **Loading states** para melhor UX
-- **HTTPS obrigatório** em produção
+- **Connected wallet validation** before interactions
+- **Error boundaries** for error handling
+- **Loading states** for better UX
+- **HTTPS required** in production
 
 ---
 
-## 🧪 Testes
+## 🧪 Testing
 
 ### Smart Contracts
 ```bash
@@ -331,20 +331,20 @@ npm run test:coverage
 
 ---
 
-## 🚀 Deploy
+## 🚀 Deployment
 
 ### Frontend (Vercel)
 ```bash
 cd frontend
 npm run build
-# Deploy para Vercel via GitHub integration
+# Deploy to Vercel via GitHub integration
 ```
 
 ### Backend (Railway/Render)
 ```bash
 cd backend
-# Configure as variáveis de ambiente
-# Deploy via Railway ou Render dashboard
+# Configure environment variables
+# Deploy via Railway or Render dashboard
 ```
 
 ### Smart Contracts
@@ -356,82 +356,82 @@ npx hardhat verify --network mainnet CONTRACT_ADDRESS
 
 ---
 
-## 🏆 Diferenciais Técnicos
+## 🏆 Technical Differentiators
 
-### Pontos Fortes
-- **Projeto modular** com separação clara entre camadas
-- **Código backend em Go** ideal para alta performance
-- **Uso de padrões Ethereum** (ERC721) e metadata compatível
-- **Integração real** com testnet via carteiras populares
-- **Arquitetura extensível** para produção
+### Strengths
+- **Modular project** with clear separation between layers
+- **Go backend code** ideal for high performance
+- **Ethereum standards usage** (ERC721) and compatible metadata
+- **Real integration** with testnet via popular wallets
+- **Extensible architecture** for production
 
 ### Performance
-- **Cache Redis** para metadata de NFTs
-- **Lazy loading** de imagens no frontend
-- **Otimização de queries** no backend
-- **CDN** para assets estáticos
+- **Redis cache** for NFT metadata
+- **Lazy loading** of images in frontend
+- **Query optimization** in backend
+- **CDN** for static assets
 
 ---
 
-## 🤝 Contribuição
+## 🤝 Contributing
 
-1. **Fork** o projeto
-2. **Crie uma branch** para sua feature (`git checkout -b feature/AmazingFeature`)
-3. **Commit** suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. **Push** para a branch (`git push origin feature/AmazingFeature`)
-5. **Abra um Pull Request**
+1. **Fork** the project
+2. **Create a branch** for your feature (`git checkout -b feature/AmazingFeature`)
+3. **Commit** your changes (`git commit -m 'Add some AmazingFeature'`)
+4. **Push** to the branch (`git push origin feature/AmazingFeature`)
+5. **Open a Pull Request**
 
-### Padrões de Código
-- **Go**: Use `gofmt` e `golint`
-- **React**: Use ESLint e Prettier
+### Code Standards
+- **Go**: Use `gofmt` and `golint`
+- **React**: Use ESLint and Prettier
 - **Solidity**: Use Solhint
 - **Commits**: Use conventional commits
 
 ---
 
-## 📄 Licença
+## 📄 License
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
----
-
-## 🆘 Suporte
-
-Se você encontrar algum problema ou tiver dúvidas:
-
-1. **Verifique a documentação** em [docs/](docs/)
-2. **Abra uma issue** no GitHub
-3. **Consulte o guia** [QUICK-START.md](QUICK-START.md)
-4. **Use o Makefile** para comandos comuns
+This project is under the MIT license. See the [LICENSE](LICENSE) file for more details.
 
 ---
 
-## 🙏 Agradecimentos
+## 🆘 Support
 
-- [OpenZeppelin](https://openzeppelin.com/) pelos contratos seguros
-- [Wagmi](https://wagmi.sh/) pela integração Web3
-- [RainbowKit](https://www.rainbowkit.com/) pela UI de carteiras
-- [Fiber](https://gofiber.io/) pelo framework Go
-- [Tailwind CSS](https://tailwindcss.com/) pelos estilos
-- [Vite](https://vitejs.dev/) pela build tool moderna
+If you encounter any problems or have questions:
+
+1. **Check the documentation** in [docs/](docs/)
+2. **Open an issue** on GitHub
+3. **Consult the guide** [QUICK-START.md](QUICK-START.md)
+4. **Use the Makefile** for common commands
+
+---
+
+## 🙏 Acknowledgments
+
+- [OpenZeppelin](https://openzeppelin.com/) for secure contracts
+- [Wagmi](https://wagmi.sh/) for Web3 integration
+- [RainbowKit](https://www.rainbowkit.com/) for wallet UI
+- [Fiber](https://gofiber.io/) for Go framework
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- [Vite](https://vitejs.dev/) for modern build tool
 
 ---
 
 ## 📈 Roadmap
 
-### Fase 1 - MVP ✅
-- [x] Smart contracts básicos
-- [x] API Go simples
-- [x] Frontend React básico
-- [x] Integração Web3
+### Phase 1 - MVP ✅
+- [x] Basic smart contracts
+- [x] Simple Go API
+- [x] Basic React frontend
+- [x] Web3 integration
 
-### Fase 2 - Melhorias 🚧
-- [ ] Sistema de royalties
-- [ ] Integração IPFS
-- [ ] Dashboard analytics
-- [ ] Testes E2E
+### Phase 2 - Improvements 🚧
+- [ ] Royalty system
+- [ ] IPFS integration
+- [ ] Analytics dashboard
+- [ ] E2E tests
 
-### Fase 3 - Escalabilidade 🎯
+### Phase 3 - Scalability 🎯
 - [ ] Layer 2 support
 - [ ] Multi-chain
 - [ ] Mobile app
@@ -439,4 +439,4 @@ Se você encontrar algum problema ou tiver dúvidas:
 
 ---
 
-**🎯 Pronto para começar?** Siga as instruções de setup acima e comece a explorar o mundo dos NFTs! Para dúvidas específicas sobre implementação, consulte o [guia de desenvolvimento](ai-nft-marketplace.md).
+**🎯 Ready to start?** Follow the setup instructions above and start exploring the world of NFTs! For specific implementation questions, consult the [development guide](ai-nft-marketplace.md).
